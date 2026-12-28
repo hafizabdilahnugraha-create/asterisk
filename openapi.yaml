@@ -1,0 +1,256 @@
+openapi: 3.0.3
+info:
+  title: Asterisk Bimbel CPNS — Payment & Catalog API
+  version: 1.0.0
+  description: |
+    Spesifikasi kontrak REST API untuk integrasi katalog kelas, pembuatan tagihan
+    QRIS Sandbox, pengecekan status pembayaran real-time, serta endpoint webhook
+    idempotent dengan verifikasi tanda tangan HMAC-SHA256 / SHA-512.
+servers:
+  - url: http://127.0.0.1:8080/api/v1
+    description: Server pengembangan lokal (XAMPP / Laravel Serve)
+
+tags:
+  - name: Courses
+    description: Katalog paket kelas bimbel CPNS publik
+  - name: Payments
+    description: Pembuatan dan pengecekan tagihan QRIS Sandbox
+  - name: Webhooks
+    description: Callback otomatis status pembayaran dari payment gateway
+
+paths:
+  /courses:
+    get:
+      tags: [Courses]
+      summary: Ambil daftar paket kelas bimbel beserta sisa kuota
+      operationId: listCourses
+      responses:
+        '200':
+          description: Daftar kelas berhasil diambil.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Course'
+
+  /payments/qris:
+    post:
+      tags: [Payments]
+      summary: Buat tagihan QRIS Sandbox untuk transaksi pending
+      operationId: createQrisPayment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [transaction_id]
+              properties:
+                transaction_id:
+                  type: integer
+                  example: 7
+                  description: ID transaksi pendaftaran peserta pada tabel transactions.
+      responses:
+        '201':
+          description: Tagihan QRIS berhasil dibuat.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QrisChargeResponse'
+        '409':
+          description: Transaksi tidak lagi berstatus pending.
+        '422':
+          description: Validasi request gagal (transaction_id tidak valid).
+        '502':
+          description: Gagal terhubung ke layanan payment gateway sandbox.
+
+  /payments/{orderId}/status:
+    get:
+      tags: [Payments]
+      summary: Cek status pembayaran berdasarkan Order ID QRIS
+      operationId: getPaymentStatus
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          description: Referensi unik order QRIS (contoh AST-TX-7-AB12CD).
+          schema:
+            type: string
+            example: AST-TX-7-AB12CD
+      responses:
+        '200':
+          description: Status pembayaran ditemukan.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentStatusResponse'
+        '404':
+          description: Order ID tidak ditemukan.
+
+  /webhooks/payment:
+    post:
+      tags: [Webhooks]
+      summary: Terima notifikasi status pembayaran (Idempotent Webhook)
+      description: |
+        Pada mode `mock`, header `X-Callback-Signature` wajib berisi digest
+        HMAC-SHA256 hex dari raw request body menggunakan `PAYMENT_WEBHOOK_SECRET`.
+        Pada mode `midtrans`, field `signature_key` diverifikasi dengan rumus
+        SHA-512(`order_id + status_code + gross_amount + server_key`).
+      operationId: handlePaymentWebhook
+      security:
+        - WebhookHmacAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentWebhookPayload'
+      responses:
+        '200':
+          description: Callback berhasil diproses atau diabaikan secara idempotent.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Pembayaran terkonfirmasi otomatis.
+                  order_id:
+                    type: string
+                    example: AST-TX-7-AB12CD
+                  status:
+                    type: string
+                    enum: [pending, approved, rejected, expired]
+                  paid_at:
+                    type: string
+                    format: date-time
+                    nullable: true
+                    description: Waktu pelunasan dalam format ISO 8601 (UTC/WIB).
+        '401':
+          description: Signature webhook tidak valid atau tidak disertakan.
+        '404':
+          description: Transaksi dengan order_id tersebut tidak ditemukan.
+        '422':
+          description: Payload callback tidak lengkap.
+
+components:
+  securitySchemes:
+    WebhookHmacAuth:
+      type: apiKey
+      in: header
+      name: X-Callback-Signature
+      description: HMAC-SHA256 hex digest dari raw body JSON (mode mock sandbox).
+
+  schemas:
+    Course:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        title:
+          type: string
+          example: Kelas Reguler CPNS
+        description:
+          type: string
+          nullable: true
+        price:
+          type: integer
+          description: Harga dalam satuan Rupiah (IDR).
+          example: 250000
+        remaining_quota:
+          type: integer
+          example: 20
+        is_available:
+          type: boolean
+          example: true
+        updated_at:
+          type: string
+          format: date-time
+          description: Timestamp pembaruan terakhir (ISO 8601).
+
+    QrisChargeResponse:
+      type: object
+      properties:
+        order_id:
+          type: string
+          example: AST-TX-7-AB12CD
+        gateway:
+          type: string
+          enum: [mock_qris, midtrans_qris]
+        amount:
+          type: integer
+          example: 250000
+        currency:
+          type: string
+          example: IDR
+        status:
+          type: string
+          enum: [pending, approved, rejected, expired]
+        qr_string:
+          type: string
+        qr_image_url:
+          type: string
+          format: uri
+        expires_at:
+          type: string
+          format: date-time
+          description: Batas waktu pembayaran QRIS dalam format ISO 8601.
+
+    PaymentStatusResponse:
+      type: object
+      properties:
+        order_id:
+          type: string
+          example: AST-TX-7-AB12CD
+        transaction_id:
+          type: integer
+          example: 7
+        status:
+          type: string
+          enum: [pending, approved, rejected, expired]
+        amount:
+          type: integer
+          example: 250000
+        paid_at:
+          type: string
+          format: date-time
+          nullable: true
+        expires_at:
+          type: string
+          format: date-time
+          nullable: true
+        updated_at:
+          type: string
+          format: date-time
+
+    PaymentWebhookPayload:
+      type: object
+      required: [order_id, transaction_status]
+      properties:
+        order_id:
+          type: string
+          example: AST-TX-7-AB12CD
+        transaction_status:
+          type: string
+          enum: [pending, settlement, capture, paid, expire, cancel, deny]
+        status_code:
+          type: string
+          example: '200'
+          description: Digunakan pada mode Midtrans Sandbox.
+        gross_amount:
+          type: string
+          example: '250000.00'
+        signature_key:
+          type: string
+          description: Tanda tangan SHA-512 (khusus mode Midtrans Sandbox).
+        paid_at:
+          type: string
+          format: date-time
+          nullable: true
+          description: Waktu pembayaran dalam format ISO 8601.

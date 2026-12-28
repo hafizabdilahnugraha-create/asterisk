@@ -1,0 +1,223 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\TryOutQuestion;
+use Illuminate\Database\Seeder;
+
+class TryOutQuestionSeeder extends Seeder
+{
+    public function run(): void
+    {
+        if (TryOutQuestion::count() > 0) {
+            return;
+        }
+
+        $questions = [
+            // ================= TWK (5 Soal) =================
+            [
+                'category' => 'TWK',
+                'question' => 'Sikap rela berkorban untuk kepentingan bangsa dan negara di atas kepentingan pribadi maupun golongan merupakan pengamalan Pancasila sila ke...',
+                'option_a' => 'Sila Pertama',
+                'option_b' => 'Sila Kedua',
+                'option_c' => 'Sila Ketiga',
+                'option_d' => 'Sila Keempat',
+                'option_e' => 'Sila Kelima',
+                'correct_option' => 'C',
+                'score_a' => 0, 'score_b' => 0, 'score_c' => 5, 'score_d' => 0, 'score_e' => 0,
+                'keyword' => 'Rela berkorban; Persatuan Indonesia; Sila ke-3',
+                'explanation' => 'Rela berkorban demi kepentingan bangsa dan negara termasuk butir pengamalan Sila Ketiga (Persatuan Indonesia).',
+            ],
+            [
+                'category' => 'TWK',
+                'question' => 'Berdasarkan UUD 1945 Pasal 1 ayat (3), Negara Indonesia adalah negara...',
+                'option_a' => 'Kesatuan berbentuk serikat',
+                'option_b' => 'Hukum',
+                'option_c' => 'Maritim',
+                'option_d' => 'Agraris',
+                'option_e' => 'Parlementer',
+                'correct_option' => 'B',
+                'score_a' => 0, 'score_b' => 5, 'score_c' => 0, 'score_d' => 0, 'score_e' => 0,
+                'keyword' => 'UUD 1945 Pasal 1 ayat (3); Negara hukum',
+                'explanation' => 'Pasal 1 ayat (3) UUD 1945 hasil amandemen ketiga secara tegas menyatakan bahwa "Negara Indonesia adalah negara hukum".',
+            ],
+            [
+                'category' => 'TWK',
+                'question' => 'Seorang ASN menolak pemberian parsel mewah dari rekanan proyek meskipun proyek tersebut telah selesai dilaksanakan. Sikap tersebut paling mencerminkan nilai...',
+                'option_a' => 'Nasionalisme',
+                'option_b' => 'Integritas',
+                'option_c' => 'Bela Negara',
+                'option_d' => 'Pluralisme',
+                'option_e' => 'Patriotisme',
+                'correct_option' => 'B',
+                'score_a' => 0, 'score_b' => 5, 'score_c' => 0, 'score_d' => 0, 'score_e' => 0,
+                'keyword' => 'Tolak gratifikasi; Integritas; Antikorupsi',
+                'explanation' => 'Menolak gratifikasi dalam bentuk apa pun merupakan wujud nyata nilai integritas dan antikorupsi seorang ASN.',
+            ],
+            [
+                'category' => 'TWK',
+                'question' => 'Semboyan "Bhinneka Tunggal Ika" yang terdapat pada lambang negara Garuda Pancasila diambil dari kitab Sutasoma karangan...',
+                'option_a' => 'Mpu Prapanca',
+                'option_b' => 'Mpu Tantular',
+                'option_c' => 'Mpu Gandring',
+                'option_d' => 'Mpu Sedah',
+                'option_e' => 'Mpu Panuluh',
+                'correct_option' => 'B',
+                'score_a' => 0, 'score_b' => 5, 'score_c' => 0, 'score_d' => 0, 'score_e' => 0,
+                'keyword' => 'Kitab Sutasoma; Mpu Tantular; Majapahit',
+                'explanation' => 'Kitab Sutasoma ditulis oleh Mpu Tantular pada masa Kerajaan Majapahit.',
+            ],
+            [
+                'category' => 'TWK',
+                'question' => 'Penulisan kalimat efektif dan baku sesuai EYD V di bawah ini yang paling tepat adalah...',
+                'option_a' => 'Para peserta-peserta ujian diharapkan hadir tepat waktu.',
+                'option_b' => 'Meskipun hujan deras, tetapi acara tetap berlangsung.',
+                'option_c' => 'Di ruang rapat itu membahas anggaran tahun depan.',
+                'option_d' => 'Peserta ujian wajib membawa kartu identitas asli.',
+                'option_e' => 'Kami menghaturkan banyak terima kasih atas perhatiannya.',
+                'correct_option' => 'D',
+                'score_a' => 0, 'score_b' => 0, 'score_c' => 0, 'score_d' => 5, 'score_e' => 0,
+                'keyword' => 'Kalimat efektif; Subjek-Predikat jelas; Tanpa pleonasme',
+                'explanation' => 'Pilihan D jelas memiliki subjek dan predikat tanpa pemborosan kata (pleonasme) atau konjungsi ganda.',
+            ],
+
+            // ================= TIU (5 Soal) =================
+            [
+                'category' => 'TIU',
+                'question' => 'Tentukan angka berikutnya pada deret berikut: 3, 6, 12, 24, 48, ...',
+                'option_a' => '72',
+                'option_b' => '84',
+                'option_c' => '96',
+                'option_d' => '108',
+                'option_e' => '120',
+                'correct_option' => 'C',
+                'score_a' => 0, 'score_b' => 0, 'score_c' => 5, 'score_d' => 0, 'score_e' => 0,
+                'keyword' => 'Deret geometri; Rasio × 2',
+                'explanation' => 'Pola deret dikalikan 2 pada setiap suku: 48 × 2 = 96.',
+            ],
+            [
+                'category' => 'TIU',
+                'question' => 'DOKTER : STETOSKOP = PENJAHIT : ...',
+                'option_a' => 'Kain',
+                'option_b' => 'Baju',
+                'option_c' => 'Mesin Jahit',
+                'option_d' => 'Pelanggan',
+                'option_e' => 'Pasar',
+                'correct_option' => 'C',
+                'score_a' => 0, 'score_b' => 0, 'score_c' => 5, 'score_d' => 0, 'score_e' => 0,
+                'keyword' => 'Analogi verbal; Profesi dan alat kerja utama',
+                'explanation' => 'Hubungan profesi dan alat kerja utamanya: Dokter menggunakan stetoskop, Penjahit menggunakan mesin jahit.',
+            ],
+            [
+                'category' => 'TIU',
+                'question' => 'Semua peserta bimbel yang rajin latihan memiliki peluang lulus lebih besar. Budi adalah peserta bimbel yang rajin latihan. Kesimpulan yang paling tepat adalah...',
+                'option_a' => 'Budi pasti lulus tahun ini.',
+                'option_b' => 'Budi memiliki peluang lulus lebih besar.',
+                'option_c' => 'Sebagian teman Budi tidak rajin latihan.',
+                'option_d' => 'Budi tidak perlu belajar lagi.',
+                'option_e' => 'Tidak dapat ditarik kesimpulan.',
+                'correct_option' => 'B',
+                'score_a' => 0, 'score_b' => 5, 'score_c' => 0, 'score_d' => 0, 'score_e' => 0,
+                'keyword' => 'Silogisme; Modus ponens',
+                'explanation' => 'Berdasarkan kaidah silogisme modus ponens, karena Budi memenuhi premis "rajin latihan", maka Budi memiliki peluang lulus lebih besar.',
+            ],
+            [
+                'category' => 'TIU',
+                'question' => 'Jika 4 pekerja dapat menyelesaikan suatu proyek dalam 15 hari, berapa hari waktu yang dibutuhkan jika dikerjakan oleh 6 pekerja dengan kecepatan yang sama?',
+                'option_a' => '8 hari',
+                'option_b' => '9 hari',
+                'option_c' => '10 hari',
+                'option_d' => '12 hari',
+                'option_e' => '22,5 hari',
+                'correct_option' => 'C',
+                'score_a' => 0, 'score_b' => 0, 'score_c' => 5, 'score_d' => 0, 'score_e' => 0,
+                'keyword' => 'Perbandingan berbalik nilai; (4 × 15) / 6',
+                'explanation' => 'Perbandingan berbalik nilai: (4 × 15) / 6 = 60 / 6 = 10 hari.',
+            ],
+            [
+                'category' => 'TIU',
+                'question' => 'Berapakah hasil dari 25% dari 240 ditambah 15 × 4?',
+                'option_a' => '100',
+                'option_b' => '110',
+                'option_c' => '120',
+                'option_d' => '130',
+                'option_e' => '140',
+                'correct_option' => 'C',
+                'score_a' => 0, 'score_b' => 0, 'score_c' => 5, 'score_d' => 0, 'score_e' => 0,
+                'keyword' => 'Hitung cepat; 1/4 × 240 + 60',
+                'explanation' => '25% × 240 = 60, dan 15 × 4 = 60. Maka 60 + 60 = 120.',
+            ],
+
+            // ================= TKP (5 Soal, Bobot 1-5) =================
+            [
+                'category' => 'TKP',
+                'question' => 'Saat jam istirahat baru saja dimulai, seorang warga lanjut usia datang ke loket pelayanan dengan wajah kebingungan karena dokumennya belum lengkap. Sikap Anda adalah...',
+                'option_a' => 'Menyuruhnya kembali lagi setelah jam istirahat selesai.',
+                'option_b' => 'Tetap pergi istirahat karena itu hak pegawai.',
+                'option_c' => 'Menyapa dengan ramah, menanyakan keperluannya, dan membantunya memahami berkas yang perlu dilengkapi.',
+                'option_d' => 'Meminta rekan kerja lain yang masih di ruangan untuk menanganinya.',
+                'option_e' => 'Memberikan brosur persyaratan tanpa menjelaskan lebih lanjut.',
+                'correct_option' => 'C',
+                'score_a' => 2, 'score_b' => 1, 'score_c' => 5, 'score_d' => 4, 'score_e' => 3,
+                'keyword' => 'Pelayanan publik; Empati; Solusi nyata kelompok rentan',
+                'explanation' => 'Aspek Pelayanan Publik: mengutamakan keramahan, empati, dan solusi nyata bagi kelompok rentan bernilai tertinggi (5).',
+            ],
+            [
+                'category' => 'TKP',
+                'question' => 'Instansi Anda mulai menerapkan aplikasi pelaporan digital baru yang belum dikuasai sebagian rekan senior di tim Anda. Langkah yang akan Anda ambil adalah...',
+                'option_a' => 'Fokus mengerjakan tugas sendiri agar target pribadi cepat selesai.',
+                'option_b' => 'Mengeluhkan aplikasi baru tersebut karena merepotkan.',
+                'option_c' => 'Mempelajari aplikasinya lebih dulu, lalu berinisiatif memandu rekan senior secara bertahap.',
+                'option_d' => 'Menunggu undangan pelatihan resmi dari kantor pusat.',
+                'option_e' => 'Mengerjakan laporan rekan senior tanpa mengajari caranya.',
+                'correct_option' => 'C',
+                'score_a' => 2, 'score_b' => 1, 'score_c' => 5, 'score_d' => 3, 'score_e' => 4,
+                'keyword' => 'TIK; Jejaring kerja; Adaptif & berbagi ilmu',
+                'explanation' => 'Aspek TIK & Jejaring Kerja: adaptif terhadap teknologi dan mau berbagi pengetahuan agar tim berkembang bersama bernilai 5.',
+            ],
+            [
+                'category' => 'TKP',
+                'question' => 'Dalam sebuah rapat tim, usulan Anda ditolak mayoritas anggota dan usulan rekan lain yang disepakati. Bagaimana respons Anda?',
+                'option_a' => 'Menerima keputusan rapat dengan lapang dada dan mendukung penuh pelaksanaannya.',
+                'option_b' => 'Tetap diam namun tidak antusias saat pelaksanaan program.',
+                'option_c' => 'Meminta rapat diulang karena merasa ide Anda lebih bagus.',
+                'option_d' => 'Menerima keputusan rapat meski masih berharap ide rekan gagal.',
+                'option_e' => 'Mengundurkan diri dari kepanitiaan tersebut.',
+                'correct_option' => 'A',
+                'score_a' => 5, 'score_b' => 3, 'score_c' => 2, 'score_d' => 4, 'score_e' => 1,
+                'keyword' => 'Profesionalisme; Komitmen hasil musyawarah',
+                'explanation' => 'Aspek Profesionalisme & Jejaring Kerja: menghormati keputusan bersama dan berkomitmen penuh pada hasil musyawarah bernilai 5.',
+            ],
+            [
+                'category' => 'TKP',
+                'question' => 'Anda dipindahkan ke unit kerja di daerah dengan adat dan bahasa yang sangat berbeda dengan daerah asal Anda. Sikap yang paling tepat adalah...',
+                'option_a' => 'Hanya bergaul dengan rekan yang berasal dari daerah yang sama.',
+                'option_b' => 'Menghormati adat setempat dan aktif belajar budaya serta bahasa lokal agar komunikasi lancar.',
+                'option_c' => 'Bekerja secukupnya saja sambil menunggu masa mutasi berikutnya.',
+                'option_d' => 'Mengikuti aturan kantor saja tanpa perlu mengenal lingkungan sekitar.',
+                'option_e' => 'Meminta warga sekitar menyesuaikan diri dengan kebiasaan Anda.',
+                'correct_option' => 'B',
+                'score_a' => 2, 'score_b' => 5, 'score_c' => 3, 'score_d' => 4, 'score_e' => 1,
+                'keyword' => 'Sosial budaya; Toleransi; Proaktif beradaptasi',
+                'explanation' => 'Aspek Sosial Budaya: terbuka, toleran, dan proaktif beradaptasi di tengah keberagaman bernilai 5.',
+            ],
+            [
+                'category' => 'TKP',
+                'question' => 'Di grup obrolan rekan kerja, seseorang membagikan pesan berantai yang berisi ujaran kebencian terhadap kelompok tertentu dan ajakan menolak aturan negara. Tindakan Anda adalah...',
+                'option_a' => 'Ikut meneruskan pesan tersebut ke grup lain.',
+                'option_b' => 'Membiarkannya saja agar tidak menimbulkan keributan.',
+                'option_c' => 'Mengingatkan dengan santun agar tidak menyebarkan konten provokatif dan melaporkannya jika melanggar aturan.',
+                'option_d' => 'Langsung memaki pengirim pesan di dalam grup.',
+                'option_e' => 'Keluar dari grup kerja tanpa memberi penjelasan.',
+                'correct_option' => 'C',
+                'score_a' => 1, 'score_b' => 3, 'score_c' => 5, 'score_d' => 2, 'score_e' => 4,
+                'keyword' => 'Anti radikalisme; Tegas, santun, sesuai prosedur',
+                'explanation' => 'Aspek Anti Radikalisme: tegas menolak penyebaran paham intoleran/radikal secara bijak dan sesuai prosedur bernilai 5.',
+            ],
+        ];
+
+        foreach ($questions as $item) {
+            TryOutQuestion::create($item);
+        }
+    }
+}
