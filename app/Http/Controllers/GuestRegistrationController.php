@@ -45,7 +45,7 @@ class GuestRegistrationController extends Controller
         // 1. Validasi Input Form Pendaftaran
         $request->validate([
             'name' => 'required|string|max:255',
-            'email' => ['required', 'string', 'email:rfc,dns', 'max:255', 'confirmed'],
+            'email' => ['required', 'string', 'email', 'max:255', 'confirmed'],
             'whatsapp_number' => 'required|string|max:20',
             'payment_method' => 'required|in:qris,transfer',
         ]);
