@@ -258,12 +258,49 @@ class PaymentGatewayService
                 ],
             ];
         });
-
         // Kirim email undangan grup WA di luar transaksi DB; gagal email tidak membuat webhook 500
         if ($shouldSendEmail && $targetTransaction) {
             try {
                 $waLink = $targetTransaction->course->wa_group_link ?? 'https://chat.whatsapp.com/DefaultGroupLink';
-                Mail::to($targetTransaction->email)->send(new GroupInviteMail($targetTransaction, $waLink));
+                $apiKey = (string) config('services.brevo.key');
+
+                if ($apiKey !== '') {
+                    $htmlContent = (new GroupInviteMail($targetTransaction, $waLink))->render();
+                    $fromAddress = (string) config('mail.from.address');
+                    $fromName = (string) config('mail.from.name', 'Asterisk Bimbel CPNS');
+
+                    $response = Http::withHeaders([
+                        'api-key' => $apiKey,
+                        'accept' => 'application/json',
+                        'content-type' => 'application/json',
+                    ])
+                        ->timeout(15)
+                        ->post('https://api.brevo.com/v3/smtp/email', [
+                            'sender' => [
+                                'name' => $fromName,
+                                'email' => $fromAddress,
+                            ],
+                            'to' => [
+                                [
+                                    'email' => $targetTransaction->email,
+                                    'name' => $targetTransaction->name,
+                                ],
+                            ],
+                            'subject' => 'Undangan Grup WhatsApp - ' . ($targetTransaction->course->title ?? $targetTransaction->course->name ?? 'Asterisk Bimbel CPNS'),
+                            'htmlContent' => $htmlContent,
+                        ]);
+
+                    if (! $response->successful()) {
+                        Log::error('Webhook berhasil namun Brevo gagal kirim email', [
+                            'transaction_id' => $targetTransaction->id,
+                            'status' => $response->status(),
+                            'body' => $response->body(),
+                        ]);
+                    }
+                } else {
+                    // Fallback lokal (Laragon) bila BREVO_API_KEY belum diisi
+                    Mail::to($targetTransaction->email)->send(new GroupInviteMail($targetTransaction, $waLink));
+                }
             } catch (Throwable $e) {
                 Log::error('Webhook berhasil namun gagal kirim email undangan grup WA', [
                     'transaction_id' => $targetTransaction->id,
