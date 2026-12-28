@@ -11,19 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-    Schema::create('questions', function (Blueprint $table) {
-        $table->id();
-        $table->unsignedInteger('number')->unique();
-        $table->enum('category', ['TWK', 'TIU', 'TKP']);
-        $table->string('sub_category')->nullable();
-        $table->text('question_text');
-        $table->string('question_image')->nullable();
-        $table->json('options');
-        $table->json('scores');
-        $table->string('correct_answer', 1)->nullable();
-        $table->text('explanation')->nullable();
-        $table->timestamps();
-    });
+        Schema::create('question_banks', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('course_id')->constrained('courses')->cascadeOnDelete();
+            $table->string('title');
+            $table->enum('category', ['TWK', 'TIU', 'TKP']);
+            $table->text('content_url');
+            $table->timestamps();
+        });
     }
 
     /**
